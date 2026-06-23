@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caff Own Coffee | Premium Cafe in Jaipur</title>
+    <style>
+        /* --- Premium Light Theme Palette --- */
+        :root {
+            --bg-cream: #FDFBF7;
+            --surface-white: #FFFFFF;
+            --accent-gold: #C5A880;
+            --accent-gold-dark: #A3845B;
+            --text-charcoal: #2C2A29;
+            --text-muted: #6E6A66;
+            --border-light: #EFEBE4;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-cream);
+            color: var(--text-charcoal);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, .brand-logo {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--text-charcoal);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 0.8rem auto 0;
+        }
+
+        /* --- Layout & Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--surface-white);
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-dark);
+            box-shadow: 0 4px 15px rgba(197, 168, 128, 0.3);
+        }
+
+        /* --- Navigation --- */
+        header {
+            background-color: rgba(253, 251, 247, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand-logo {
+            font-size: 1.6rem;
+            color: var(--text-charcoal);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-charcoal);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(253, 251, 247, 0.82), rgba(253, 251, 247, 0.82)), 
+                        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-charcoal);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        /* --- Menu Section --- */
+        #menu {
+            background-color: var(--surface-white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-category-box {
+            background-color: var(--bg-cream);
+            padding: 2.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+        }
+
+        .menu-category-box h3 {
+            font-size: 1.25rem;
+            color: var(--accent-gold-dark);
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+            gap: 1rem;
+        }
+
+        .item-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-charcoal);
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .item-price {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--text-charcoal);
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        /* Premium Add-ons Section Layout */
+        .menu-addons-box {
+            grid-column: 1 / -1;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-light);
+            padding: 2rem;
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .addon-group h4 {
+            color: var(--accent-gold-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--accent-gold);
+            padding-bottom: 0.3rem;
+        }
+
+        .addon-group p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- Premium Value Combos Layout --- */
+        .combos-container {
+            margin-top: 4rem;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--accent-gold);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(197, 168, 128, 0.05);
+        }
+
+        .combos-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--text-charcoal);
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .combos-title::before, .combos-title::after {
+            content: '•';
+            color: var(--accent-gold);
+            margin: 0 10px;
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        .combos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .combo-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 1.8rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .combo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.02);
+            border-color: var(--accent-gold);
+        }
+
+        .combo-items {
+            font-size: 0.95rem;
+            color: var(--text-charcoal);
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+
+        .combo-items span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin: 0.3rem 0;
+        }
+
+        .combo-price {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-gold-dark);
+            border-top: 1px solid var(--border-light);
+            width: 100%;
+            padding-top: 0.8rem;
+        }
+
+        /* --- Photos Section --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.06);
+        }
+
+        /* --- Modern Dynamic Reviews Section --- */
+        #reviews {
+            background-color: var(--surface-white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--bg-cream);
+            padding: 2.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 8px 24px rgba(197, 168, 128, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .review-author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .review-avatar-placeholder {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            color: var(--surface-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .review-author-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-charcoal);
+        }
+
+        .review-meta-tag {
+            font-size: 0.75rem;
+            color: var(--accent-gold-dark);
+            background-color: rgba(197, 168, 128, 0.12);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .stars {
+            color: #F4B400; /* Real Google Gold */
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .review-metrics {
+            display: flex;
+            gap: 1rem;
+            border-top: 1px dashed var(--border-light);
+            padding-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-metrics span strong {
+            color: var(--text-charcoal);
+        }
+
+        .google-icon-brand {
+            position: absolute;
+            bottom: 2.2rem;
+            right: 2.2rem;
+            width: 18px;
+            opacity: 0.4;
+        }
+
+        /* --- Footer / Contact Section --- */
+        footer {
+            background-color: var(--text-charcoal);
+            color: var(--bg-cream);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-address {
+            font-size: 1rem;
+            color: #CBC6C1;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #403E3D;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #8E8A86;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .combos-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">Caff Own Coffee</a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#photos">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="https://wa.me/917727066475?text=Hello!%20I%20would%20like%20to%20book%20a%20table%20at%20Caff%20Own%20Coffee." target="_blank" class="btn-gold" style="padding: 0.6rem 1.5rem;">Book Table</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Caff Own Coffee</h1>
+            <p>Exceptional signature brews, hand-stretched pizzas, and gourmet sweet treats in Jaipur.</p>
+            <a href="https://wa.me/917727066475?text=Hello!%20I%20would%20like%20to%20book%20a%20table%20at%20Caff%20Own%20Coffee." target="_blank" class="btn-gold">Reserve A Table</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">Our Curated Menu</h2>
+            
+            <div class="menu-grid">
+                <!-- Box 1: Espresso Creations & Signature Brews -->
+                <div class="menu-category-box">
+                    <h3>Coffee & Brews</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Classic Espresso</span>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Cafe Latte / Cappuccino</span>
+                        <span class="item-price">₹130</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Cafe' Bombon</span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Vietnamese Cold Brew</span>
+                        <span class="item-price">₹180</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Grapefruit Cold Brew</span>
+                        <span class="item-price">₹170</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Pour Over (V60)</span>
+                        <span class="item-price">₹180</span>
+                    </div>
+                </div>
+
+                <!-- Box 2: Frappes & Milkshakes -->
+                <div class="menu-category-box">
+                    <h3>Frappes & Shakes</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Creamy Frappe</span>
+                        <span class="item-price">₹160</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Biscoff / Brownie Frappe</span>
+                        <span class="item-price">₹200 / ₹190</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Biscoff Nutella Shake</span>
+                        <span class="item-price">₹200</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Nutty Butter Milkshake</span>
+                        <span class="item-price">₹190</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Ferrero Rocher Shake</span>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Cheesecake Milkshake</span>
+                        <span class="item-price">₹170</span>
+                    </div>
+                </div>
+
+                <!-- Box 3: Premium Pizzas (8" / 12") -->
+                <div class="menu-category-box">
+                    <h3>Gourmet Pizzas</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Margherita Pizza</span>
+                        <span class="item-price">₹249 / ₹289</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Corn & Cheese Pizza</span>
+                        <span class="item-price">₹249 / ₹289</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Mexican Pizza</span>
+                        <span class="item-price">₹299 / ₹349</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Verdure Premium Pizza</span>
+                        <span class="item-price">₹309 / ₹359</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Pizza E Ricotta</span>
+                        <span class="item-price">₹309 / ₹359</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Chefs Special Pizza (12")</span>
+                        <span class="item-price">₹450</span>
+                    </div>
+                </div>
+
+                <!-- Box 4: Pasta & Baked Items -->
+                <div class="menu-category-box">
+                    <h3>Pastas & Baked Goods</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Penne Aglio E Olio</span>
+                        <span class="item-price">₹249</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Pesto Alla Genovese Pasta</span>
+                        <span class="item-price">₹299</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Ravioli Pasta</span>
+                        <span class="item-price">₹309</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Spinach Cheese Canneloni</span>
+                        <span class="item-price">₹329</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Classic Lasagna</span>
+                        <span class="item-price">₹349</span>
+                    </div>
+                </div>
+
+                <!-- Box 5: Cafe Favourites & Quick Bites -->
+                <div class="menu-category-box">
+                    <h3>Cafe' Favourites</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Veggies Garlic Bread</span>
+                        <span class="item-price">₹219</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Falafel Hummus Pita</span>
+                        <span class="item-price">₹229</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Crispy Veg Toss in Schezwan</span>
+                        <span class="item-price">₹229</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Mushroom Caps Premium Bites</span>
+                        <span class="item-price">₹209</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Tika Open Face Sandwich</span>
+                        <span class="item-price">₹189</span>
+                    </div>
+                </div>
+
+                <!-- Box 6: Desserts & Refreshers -->
+                <div class="menu-category-box">
+                    <h3>Desserts & Coolers</h3>
+                    <div class="menu-item">
+                        <span class="item-name">Nutella / Kitkat Waffle</span>
+                        <span class="item-price">₹159</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Mud Pie Brownie</span>
+                        <span class="item-price">₹149</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Raw Mango Mojito</span>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Runway Iced Tea (Jamun/Cranberry)</span>
+                        <span class="item-price">₹160</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Hot Rocher / Hot Chocolate</span>
+                        <span class="item-price">₹170 / ₹150</span>
+                    </div>
+                </div>
+
+                <!-- Premium Add-ons Section -->
+                <div class="menu-addons-box">
+                    <div class="addon-group">
+                        <h4>Flavour Add-Ons (+ ₹30)</h4>
+                        <p>Hazelnut | Irish Cream | Tiramisu | Chocochip | Vanilla Ice Cream</p>
+                    </div>
+                    <div class="addon-group">
+                        <h4>Alternative Milk Options</h4>
+                        <p>Soya & Lactose-Free Milk (+ ₹60) <br> Almond Premium Milk (+ ₹90)</p>
+                    </div>
+                    <div class="addon-group">
+                        <h4>Pizza Crust Add-ons</h4>
+                        <p>Extra Gourmet Cheese Layer (+ ₹30) <br> Extra Farm Veggies (+ ₹30)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Value Combos Section -->
+            <div class="combos-container">
+                <h3 class="combos-title">Special Value Combos</h3>
+                <div class="combos-grid">
+                    <div class="combo-card">
+                        <div class="combo-items">
+                            Cappuccino
+                            <span>+</span>
+                            Salted Fries
+                        </div>
+                        <div class="combo-price">₹229</div>
+                    </div>
+                    <div class="combo-card">
+                        <div class="combo-items">
+                            Cappuccino
+                            <span>+</span>
+                            Crispy Fried Paneer
+                        </div>
+                        <div class="combo-price">₹269</div>
+                    </div>
+                    <div class="combo-card">
+                        <div class="combo-items">
+                            Cheesecake Shake
+                            <span>+</span>
+                            Mexican Tacos
+                        </div>
+                        <div class="combo-price">₹349</div>
+                    </div>
+                    <div class="combo-card">
+                        <div class="combo-items">
+                            Virgin Mojito <span>+</span> Creamy Frappe <span>+</span> 8" OTC Pizza
+                        </div>
+                        <div class="combo-price">₹489</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Photos Section -->
+    <section id="photos">
+        <div class="container">
+            <h2 class="section-title">The Craft Experience</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Artisanal Latte Art Cafe">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Freshly Baked Gourmet Pizza">
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Biscoff Milkshake Specialty Dessert">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section (Transcribed Real Data from image_44b3f9.jpg, image_44b75e.png, image_44b7fb.png) -->
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title">Guest Stories</h2>
+            
+            <!-- NOTE: If you embed an Elfsight/Tagembed script, delete this entire .reviews-grid block and paste your widget code here -->
+            <div class="reviews-grid">
+                <!-- Review 1: Minal Jain -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author_info">
+                            <div class="review-avatar-placeholder">M</div>
+                            <div>
+                                <div class="review-author-name">Minal Jain</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">A Year Ago</div>
+                            </div>
+                        </div>
+                        <span class="review-meta-tag">Local Guide</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <div class="review-text">
+                        "Caffe Own Coffee is my go-to spot in Jaipur, and I’ve visited more than 10-15 times! Their cold coffee is hands down the best in the city—rich, creamy, and refreshing. The cozy ambiance and great service make it perfect for casual hangouts or a quick coffee break."
+                    </div>
+                    <div class="review-metrics">
+                        <span>Food: <strong>5/5</strong></span>
+                        <span>Service: <strong>5/5</strong></span>
+                        <span>Atmosphere: <strong>4/5</strong></span>
+                    </div>
+                </div>
+
+                <!-- Review 2: Jyot Sifat Kaur -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author_info">
+                            <div class="review-avatar-placeholder">J</div>
+                            <div>
+                                <div class="review-author-name">Jyot Sifat Kaur</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Recent Review</div>
+                            </div>
+                        </div>
+                        <span class="review-meta-tag">Local Guide</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <div class="review-text">
+                        "I ordered Aglio E Olio Spaghetti & OTC Pizza from Swiggy. The quantity and quality both were top notch. The food was freshly prepared and packaging was also very good. Highly recommended to all, please try the coffee & Italian menu, you'll definitely have no regrets."
+                    </div>
+                    <div class="review-metrics">
+                        <span>Experience Rating: <strong>9.5/10</strong></span>
+                    </div>
+                </div>
+
+                <!-- Review 3: Aryan Sharma -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author_info">
+                            <div class="review-avatar-placeholder">A</div>
+                            <div>
+                                <div class="review-author-name">Aryan Sharma</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Recent Review</div>
+                            </div>
+                        </div>
+                        <span class="review-meta-tag">Verified Guest</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <div class="review-text">
+                        "Very beautiful ambience and services, food quality, very tasty and coffee. Awesome. Staff behavior and service very fast, and very cool must visit cafe opposite Akshaya Patra."
+                    </div>
+                    <div class="review-metrics">
+                        <span>Food: <strong>5/5</strong></span>
+                        <span>Service: <strong>5/5</strong></span>
+                        <span>Atmosphere: <strong>5/5</strong></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2>Visit Us</h2>
+                <p class="footer-address">
+                    Central spine, 08, Hare Krishna Marg,<br>
+                    Opposite to Akshaya Patra, Jagatpura,<br>
+                    Jaipur, Rajasthan 302017
+                </p>
+                <a href="https://wa.me/917727066475?text=Hello!%20I%20would%20like%20to%20book%20a%20table%20at%20Caff%20Own%20Coffee." target="_blank" class="btn-gold">Book via WhatsApp</a>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Caff Own Coffee. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
